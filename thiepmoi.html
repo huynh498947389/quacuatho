@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>💖 Thiệp Chúc Mừng 20/10 💐</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* 🌈 Nền hồng mộng mơ */
+    body {
+      background: linear-gradient(135deg, #ffd6e0, #ffb6c1, #fcdfff, #fcb8d2);
+      background-size: 400% 400%;
+      animation: none;
+      color: #fff;
+      font-family: "Dancing Script", cursive;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 5vh 6vw;
+      text-align: center;
+      position: relative;
+    }
+
+    @keyframes dreamyGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 💖 Nút bật/tắt nhạc cố định */
+    #musicBtn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #ff69b4;
+      border: none;
+      border-radius: 40px;
+      padding: 12px 28px;
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(255, 182, 193, 0.6);
+      transition: all 0.25s ease;
+      z-index: 9999;
+      backdrop-filter: blur(4px);
+    }
+
+    #musicBtn:hover {
+      background: #ffe1ec;
+      transform: scale(1.07);
+    }
+
+    @keyframes floatButton {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    /* 🖼️ Ảnh người nhận */
+    .photo {
+      width: clamp(150px, 40vw, 250px);
+      height: clamp(150px, 40vw, 250px);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.9);
+      box-shadow: 0 0 30px rgba(255,255,255,0.5);
+      animation: popIn 1.3s ease;
+      margin-bottom: 3vh;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      margin-bottom: 1vh;
+      line-height: 1.2;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    p {
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      max-width: 90%;
+      line-height: 1.6;
+      margin: 0 auto 3vh;
+      opacity: 0.95;
+      animation: fadeInUp 1.8s ease;
+    }
+
+    button {
+      padding: 12px 32px;
+      border: none;
+      border-radius: 30px;
+      background: #fff;
+      color: #ff69b4;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: "Poppins", sans-serif;
+      animation: fadeInUp 2s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #ffe4f0;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 🐇 & 💐 */
+    .bouquet {
+      position: absolute;
+      bottom: 12vh;
+      right: 13vw;
+      font-size: clamp(40px, 8vw, 60px);
+      opacity: 0.9;
+      animation: bouquetGlow 6s ease-in-out infinite;
+    }
+
+    .bunny {
+      position: absolute;
+      bottom: 12vh;
+      left: -80px;
+      font-size: clamp(40px, 10vw, 70px);
+      transform: scaleX(-1);
+      animation: bunnyHop 6s ease-in-out forwards;
+    }
+
+    @keyframes bunnyHop {
+      0% { left: -80px; bottom: 12vh; }
+      20% { left: 10vw; bottom: 14vh; }
+      40% { left: 30vw; bottom: 12vh; }
+      60% { left: 50vw; bottom: 14vh; }
+      80% { left: 65vw; bottom: 12.5vh; }
+      100% { left: 70vw; bottom: 12vh; }
+    }
+
+    @keyframes bouquetGlow {
+      0%, 90% { filter: brightness(1); }
+      95%, 100% { filter: brightness(1.4); }
+    }
+
+    /* 🌸 Hoa rơi */
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .flower {
+      position: absolute;
+      top: 0;
+      font-size: 26px;
+      animation: fall 8s linear infinite;
+      pointer-events: none;
+    }
+
+    /* 💖 Tim bay */
+    @keyframes float {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: 0;
+      color: #ff7eb3;
+      font-size: 20px;
+      animation: float 6s ease-in infinite;
+      pointer-events: none;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 600px) {
+      .bouquet { right: 10vw; bottom: 10vh; }
+      .bunny { bottom: 10vh; }
+      button { margin-bottom: 8vh; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🎵 Nút nhạc + audio -->
+  <button id="musicBtn">🎵 Bật nhạc</button>
+  <audio id="bgMusic" loop>
+    <source src="./audio.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- 🖼️ Ảnh & Lời chúc -->
+  <img id="userPhoto" class="photo" src="./anh2.jpg" alt="Ảnh người nhận" />
+  <h1 id="greeting"></h1>
+  <p>Chúc thỏ có một ngày 20/10 thật rực rỡ, xinh đẹp và được yêu thương thật nhiều và nhớ là phải thật vui vẻ nhé 💐</p>
+  <button onclick="window.location.href='index.html'">💌 Gửi lại thiệp</button>
+
+  <!-- 🐇 & 💐 -->
+  <div class="bunny">🐇</div>
+  <div class="bouquet">💐</div>
+
+  <script>
+    // ✨ Lấy dữ liệu người nhận
+    const name = localStorage.getItem("username") || "bé thỏ !";
+    const img = localStorage.getItem("userimg");
+    document.getElementById("greeting").innerText = `Chúc mừng 20/10,bé ${name} thỏ nhoaaaa ! 🌸`;
+    if (img) document.getElementById("userPhoto").src = img;
+
+    // 🌸 Hoa rơi
+    const flowers = ["🌸", "🌷", "💮", "🌺", "🌻"];
+    setInterval(() => {
+      const f = document.createElement("div");
+      f.className = "flower";
+      f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+      f.style.left = Math.random() * 100 + "vw";
+      f.style.animationDuration = 6 + Math.random() * 4 + "s";
+      f.style.opacity = Math.random();
+      f.style.fontSize = 20 + Math.random() * 10 + "px";
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 10000);
+    }, 700);
+
+    // 💖 Tim bay
+    setInterval(() => {
+      for (let i = 0; i < 4; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = "💖";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = 4 + Math.random() * 3 + "s";
+        h.style.fontSize = 18 + Math.random() * 10 + "px";
+        h.style.opacity = 0.8 + Math.random() * 0.2;
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 7000);
+      }
+    }, 500);
+
+    // 🎵 Điều khiển nhạc
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let isPlaying = false;
+
+    musicBtn.addEventListener("click", () => {
+      if (!isPlaying) {
+        music.play();
+        musicBtn.textContent = "🔇 Tắt nhạc";
+        isPlaying = true;
+      } else {
+        music.pause();
+        musicBtn.textContent = "🎵 Bật nhạc";
+        isPlaying = false;
+      }
+    });
+
+    // 🖱️ Tự bật khi người xem chạm (cho iPhone & Chrome)
+    window.addEventListener("click", () => {
+      if (!isPlaying) {
+        music.play();
+        musicBtn.textContent = "🔇 Tắt nhạc";
+        isPlaying = true;
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>

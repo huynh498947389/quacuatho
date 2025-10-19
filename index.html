@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp 20/10 Bí Mật 💐</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 50px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      outline: none;
+      text-align: center;
+    }
+
+    button {
+      background: #fff;
+      color: #ee9ca7;
+      font-weight: bold;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background: #ffd6d6;
+      transform: scale(1.05);
+    }
+
+    /* 📱 Responsive cho iPhone 12 Pro Max */
+    @media (max-width: 430px) {
+      .login-box {
+        padding: 40px 25px;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+      }
+
+      p {
+        font-size: 0.95rem;
+      }
+
+      input, button {
+        font-size: 0.95rem;
+        padding: 12px;
+      }
+    }
+
+    /* 💻 Responsive laptop rộng */
+    @media (min-width: 1440px) {
+      h2 { font-size: 2.2rem; }
+      input, button { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>💌 Món quà 20/10 Bí Mật</h2>
+    <p>Xin hãy cho biết tên của chủ nhân món quà để có thể mở quà <3 </p>
+    <input type="text" id="nameInput" placeholder="Tên của bạn...">
+    <button onclick="openCard()">Mở thiệp</button>
+  </div>
+
+  <script>
+    function openCard() {
+      const name = document.getElementById("nameInput").value.trim();
+      if (name !== "" && name == "Linh") {
+        localStorage.setItem("username", name);
+        window.location.href = "thiepmoi.html";
+      } else if(name == ""){
+        alert("Hong nhập tên là không mở quà được đâu nhé 🌸");
+      }
+      else if(name !== "Linh"){
+        alert("Bạn không phải chủ nhân của món quà này rồi đi chỗ khác chơi đê ;))");
+      }
+      else{
+         alert("Nhớ nhập đúng tên và không được bỏ trống nhé 🌸");
+      }
+    }
+  </script>
+</body>
+</html>
